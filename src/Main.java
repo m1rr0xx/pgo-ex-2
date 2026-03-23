@@ -7,5 +7,10 @@ public class Main {
         book1.printInfo();
         book1.borrow();
         book1.printInfo();
+
+        Reader reader1 = new Reader("Alan", "Ivan", "Vlad");
+        reader1.increaseBorrowedCount();
+        reader1.printData();
+
     }
 }
