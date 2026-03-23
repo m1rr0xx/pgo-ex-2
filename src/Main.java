@@ -1,16 +1,24 @@
 public class Main {
     public static void main(String[] args) {
-        Book book1 = new Book("Basics of Economics", "Daniel Frost", 300, true);
-        Book book2 = new Book("Programming", "Donald Knut", 800, true);
-        Book book3 = new Book("Elon Musk Biography", "Walter Issacson", 150, false);
+        Library library = new Library(10);
+        Reader reader = new Reader("ШIvan", "Smith", "LIB-123");
 
-        book1.printInfo();
-        book1.borrow();
-        book1.printInfo();
 
-        Reader reader1 = new Reader("Alan", "Ivan", "Vlad");
-        reader1.increaseBorrowedCount();
-        reader1.printData();
+        library.addBook(new Book("Java Fundamentals", "Herbert Schildt", 1000, true));
+        library.addBook(new Book("Clean Code", "Robert Martin", 450, true));
 
+        System.out.println("--- Available books ---");
+        library.printAvailableBooks(); //
+
+        System.out.println("\n--- Checking out a book ---");
+        library.borrowBook("Clean Code", reader); //
+
+        System.out.println("\n--- State after checkout ---");
+        library.printAvailableBooks(); //
+        reader.printData();
+
+        System.out.println("\n--- Returning book ---");
+        library.returnBook("Clean Code", reader); //
+        reader.printData();
     }
 }
